@@ -38,6 +38,7 @@ canvas:focus { outline: none; }
 #cubuk { width: 220px; height: 10px; border: 2px solid var(--kahve); background: #0006; }
 #cubuk div { height: 100%; width: 0; background: #f2b632; }
 .kucuk { font-size: 14px; opacity: .85; }
+#surum { position: absolute; right: 12px; bottom: 8px; }
 #cevir { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; padding: 24px;
 	background: var(--koyu); font-size: 20px; text-align: center; }
 @media (orientation: portrait) and (pointer: coarse) { body.oyunda #cevir { display: flex; } }
@@ -50,11 +51,12 @@ canvas:focus { outline: none; }
 
 <main id="kapak">
 	<h1><img src="baslik.png" alt="Sarıçayır"></h1>
-	<p>Demo: çiftlikte ve köy meydanında dolaşın, evin ve ambarın içine girin.</p>
+	<p>Demo: tarlayı temizleyin, sürün, ekin, sulayın. Evdeki yatakta uyuyunca ekinler büyür.</p>
 	<button id="oyna" disabled>Yükleniyor</button>
 	<div id="cubuk"><div></div></div>
 	<p class="kucuk" id="kontrol"></p>
 	<p class="kucuk" id="iphone" hidden>iPhone'da tam ekran için: Paylaş, ardından "Ana Ekrana Ekle".</p>
+	<p class="kucuk" id="surum">Sürüm 0.2 · 22.12.2026</p>
 	<noscript>Oyun için tarayıcıda JavaScript açık olmalı.</noscript>
 </main>
 <div id="cevir">Oynamak için telefonu yan çevirin.</div>
@@ -62,15 +64,15 @@ canvas:focus { outline: none; }
 <script src="index.js"></script>
 <script>
 (function () {
-	const AYAR = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":537136,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const AYAR = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":570260,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 	const $ = (kimlik) => document.getElementById(kimlik);
 	const oyna = $('oyna'), dolgu = $('cubuk').firstElementChild;
 	const dokunmatik = matchMedia('(pointer: coarse)').matches;
 	const iphone = /iPhone|iPod/.test(navigator.userAgent);
 
 	$('kontrol').textContent = dokunmatik
-		? 'Yürümek için parmağınızı ekranın sol yarısına koyup sürükleyin.'
-		: 'Yürümek için ok tuşları ya da W A S D. Fareyle ekranın sol yarısında sürüklemek de olur.';
+		? 'Yürümek için parmağınızı ekranın sol yarısında sürükleyin. İşler sağdaki büyük butonda; basılı tutup yürüyebilirsiniz.'
+		: 'Yürüme: ok tuşları ya da W A S D. İş yapma: boşluk (basılı tutup yürüyebilirsiniz). Tohum değiştirme: Q.';
 	$('iphone').hidden = !iphone || navigator.standalone === true;
 
 	function hata(e) {
