@@ -51,12 +51,12 @@ canvas:focus { outline: none; }
 
 <main id="kapak">
 	<h1><img src="baslik.png" alt="Sarıçayır"></h1>
-	<p>Demo: 18 çeşit ürün ekin, sulayın, toplayın. Evdeki yatakta uyuyunca ekinler büyür.</p>
+	<p>Demo: 18 çeşit ürün ekin, sulayın, toplayın. Evdeki yatakta uyuyunca ekinler büyür. Oyun bu tarayıcıda kendiliğinden kaydedilir.</p>
 	<button id="oyna" disabled>Yükleniyor</button>
 	<div id="cubuk"><div></div></div>
 	<p class="kucuk" id="kontrol"></p>
 	<p class="kucuk" id="iphone" hidden>iPhone'da tam ekran için: Paylaş, ardından "Ana Ekrana Ekle".</p>
-	<p class="kucuk" id="surum">Sürüm 0.3 · 22.12.2026</p>
+	<p class="kucuk" id="surum">Sürüm 0.4 · 22.12.2026</p>
 	<noscript>Oyun için tarayıcıda JavaScript açık olmalı.</noscript>
 </main>
 <div id="cevir">Oynamak için telefonu yan çevirin.</div>
@@ -64,7 +64,7 @@ canvas:focus { outline: none; }
 <script src="index.js"></script>
 <script>
 (function () {
-	const AYAR = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":591024,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const AYAR = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":621528,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 	const $ = (kimlik) => document.getElementById(kimlik);
 	const oyna = $('oyna'), dolgu = $('cubuk').firstElementChild;
 	const dokunmatik = matchMedia('(pointer: coarse)').matches;
@@ -72,7 +72,7 @@ canvas:focus { outline: none; }
 
 	$('kontrol').textContent = dokunmatik
 		? 'Yürümek için parmağınızı ekranın sol yarısında sürükleyin. İşler sağdaki büyük butonda; basılı tutup yürüyebilirsiniz. Yanındaki kutudan tohum seçilir.'
-		: 'Yürüme: ok tuşları ya da W A S D. İş yapma: boşluk (basılı tutup yürüyebilirsiniz). Tohum seçme: T.';
+		: 'Yürüme: ok tuşları ya da W A S D. İş yapma: boşluk (basılı tutup yürüyebilirsiniz). Tohum seçme: T. Duraklatma: Esc.';
 	$('iphone').hidden = !iphone || navigator.standalone === true;
 
 	function hata(e) {
